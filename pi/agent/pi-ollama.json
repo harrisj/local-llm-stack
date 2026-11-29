@@ -37,13 +37,13 @@
     "starcoder2:15b": {
       "contextWindow": 32768
     },
-    "olmo-7b-pi:latest": {
-      "contextWindow": 65536
-    },
     "flint-pi:latest": {
       "contextWindow": 131072
     },
     "ornith-pi:latest": {
+      "contextWindow": 131072
+    },
+    "inkling-pi:latest": {
       "contextWindow": 131072
     },
     "north-mini-pi:latest": {

@@ -39,12 +39,12 @@
       "baseUrl": "http://127.0.0.1:11434/v1",
       "maxConcurrency": 2,
       "models": [
-        { "id": "granite-8b-pi:latest", "contextWindow": 65536 },
+        { "id": "granite-8b-pi:latest", "contextWindow": 131072 },
         { "id": "granite-30b-pi:latest", "contextWindow": 131072 },
         { "id": "north-mini-pi:latest", "contextWindow": 131072 },
-        { "id": "flint-pi:latest", "contextWindow": 65536 },
+        { "id": "flint-pi:latest", "contextWindow": 131072 },
         { "id": "ornith-pi:latest", "contextWindow": 131072 },
-        { "id": "inkling-pi:latest", "contextWindow": 65536 }
+        { "id": "inkling-pi:latest", "contextWindow": 131072 }
       ]
     }
   }

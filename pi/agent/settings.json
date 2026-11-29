@@ -2,7 +2,7 @@
   "defaultModel": "local",
   "defaultProvider": "router",
   "thinking_effort": "low",
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "httpIdleTimeoutMs": 0,
   "packages": [
     "npm:pi-plan",
@@ -18,7 +18,6 @@
     "npm:pi-tidy",
     "npm:pi-vcc",
     "npm:@spences10/pi-sqlite-tools",
-    "npm:pi-goal-x",
     "npm:pi-powerline",
     "npm:pi-model-costs",
     "npm:@alexeiled/pi-model-router",
@@ -29,7 +28,7 @@
     "npm:pi-list-tools",
     "npm:pi-playwright",
     "npm:pi-lens",
-    "npm:pi-mermaid"
+    "npm:@schovest/pi-goal"
   ],
   "theme": "dark",
   "compaction": {
@@ -82,11 +81,11 @@
     "{\"source\":\"npm:@spences10/pi-sqlite-tools\",\"scope\":\"user\"}": "0.0.15",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.25.0",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.11.1",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4",
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.12.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.0",
     "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.0",
     "{\"source\":\"npm:@sfroment/pi-obsidian\",\"scope\":\"user\"}": "1.0.20",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
     "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10"
   },
   "tidy": {

@@ -1,6 +1,6 @@
 {
   "debug": false,
-  "defaultProfile": "local",
+  "defaultProfile": "inkling",
   "modes": {
     "cost": { "policy": { "costSensitivity": 0.8, "escalationHoldTurns": 1 } },
     "quality": {
