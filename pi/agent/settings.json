@@ -12,23 +12,22 @@
     "npm:@henryqw/pi-ask-question",
     "npm:@jamesjfoong/pi-ollama",
     "npm:pi-mcp-adapter",
-    "npm:model-debugger",
     "npm:pi-loop-police",
     "npm:pi-tool-repair",
     "npm:pi-tidy",
-    "npm:pi-vcc",
     "npm:@spences10/pi-sqlite-tools",
     "npm:pi-powerline",
-    "npm:pi-model-costs",
     "npm:@alexeiled/pi-model-router",
     "npm:@alexeiled/pi-provider-compat",
     "npm:pi-tool-discipline",
-    "git:github.com/therynamo/pi-changed-files",
     "npm:@demigodmode/pi-web-agent",
     "npm:pi-list-tools",
     "npm:pi-playwright",
     "npm:pi-lens",
-    "npm:@schovest/pi-goal"
+    "npm:@schovest/pi-goal",
+    "npm:@lolipopshock/pi-clm",
+    "npm:pi-boomerang",
+    "npm:pi-project-memory"
   ],
   "theme": "dark",
   "compaction": {
@@ -58,18 +57,16 @@
     "ollama/gemma4:26b",
     "ollama/granite-30b-pi:latest",
     "ollama/granite-8b-pi:latest",
-    "ollama/granite-classifier:latest",
-    "ollama/pi-classifier:latest",
-    "ollama/starcoder2:15b",
     "inference_coop/regolo/apertus-70b",
     "router/local",
-    "router/inkling",
     "inference_coop/greenpt/deepseek-v4.1-flash",
     "ollama/ornith-pi:latest",
     "ollama/north-mini-pi:latest",
-    "router/heavy-context",
     "ollama/flint-pi:latest",
-    "ollama/inkling-pi:latest"
+    "ollama/inkling-pi:latest",
+    "ollama/granite-memory:latest",
+    "router/fast-debug",
+    "router/hybrid"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@jamesjfoong/pi-ollama\",\"scope\":\"user\"}": "1.0.3",
@@ -86,7 +83,8 @@
     "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.0",
     "{\"source\":\"npm:@sfroment/pi-obsidian\",\"scope\":\"user\"}": "1.0.20",
     "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
-    "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10"
+    "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
+    "{\"source\":\"npm:pi-boomerang\",\"scope\":\"user\"}": "0.7.0"
   },
   "tidy": {
     "groupOpen": true,

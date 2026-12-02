@@ -1,0 +1,12 @@
+FROM granite4.2:3b
+
+# Keep KV cache tiny (~500MB-1GB) so it never crowds out your main coding model
+PARAMETER num_ctx 16384
+
+# Deterministic output for file selection, JSON/tool calls, and Markdown extraction
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+
+# Cap output length since memory files are short (< 200 lines / 4KB)
+PARAMETER num_predict 2048

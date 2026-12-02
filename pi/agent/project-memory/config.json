@@ -1,0 +1,23 @@
+{
+  "models": {
+    "selector": {
+      "model": "ollama/granite-memory:latest",
+      "thinkingLevel": "off",
+      "maxTokens": 512
+    },
+    "extractor": {
+      "model": "ollama/granite-memory:latest",
+      "thinkingLevel": "off",
+      "maxTokens": 2048
+    },
+    "dream": {
+      "model": "inherit"
+    }
+  },
+  "extraction": {
+    "enabled": true,
+    "everyNTurns": 2,
+    "idleFlushSeconds": 120,
+    "recentMessages": 8
+  }
+}
