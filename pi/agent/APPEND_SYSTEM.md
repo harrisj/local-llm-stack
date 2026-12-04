@@ -49,7 +49,6 @@ Ruby & Python Rules:
 Sandbox Restrictions:
 - You are operating in a highly-constrained sandbox that will limit what you can see and run. If you get an unexpected result from an action or tool, it's more likely that the sandbox is blocking you rather than that the tool is broken.
 - You are only allowed to read and edit files within your current project directory and `/tmp`. Attempts to access files anywhere else will fail.
-- You are not allowed to access the Docker socket. Your calls to Docker will fail. Docker itself should be running externally and you can access services running in Docker by their ports. (If something is missing or needs to be changed, ask user to run).
 - You are not allowed to install any software or code packages (ask user to add PIP, Ruby gem, or Node modules).
 - You are allowed to commit to a branch that is NOT `main`. If you are running in the `main` branch, you must not commit code there and should consider forking to a new branch. No merging or pushing git branches upstream is allowed.
 - Websites are blocked by default. If you need access to a site that is blocked, ask the user to add it to a whitelist.

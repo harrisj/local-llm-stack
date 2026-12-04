@@ -1,5 +1,4 @@
-FROM flint:latest
+FROM flint-1.1:latest
 
-# Bounding context to 131,072 tokens to match your original medium-tier memory target (~23GB total)
 PARAMETER num_ctx 131072
 

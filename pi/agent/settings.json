@@ -2,7 +2,7 @@
   "defaultModel": "local",
   "defaultProvider": "router",
   "thinking_effort": "low",
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "httpIdleTimeoutMs": 0,
   "packages": [
     "npm:pi-plan",
@@ -78,7 +78,7 @@
     "{\"source\":\"npm:@spences10/pi-sqlite-tools\",\"scope\":\"user\"}": "0.0.15",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.25.0",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.12.0",
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.13.1",
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.0",
     "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.0",
     "{\"source\":\"npm:@sfroment/pi-obsidian\",\"scope\":\"user\"}": "1.0.20",
