@@ -14,5 +14,6 @@ access except to the files within the current directory and subdirectories
 (usually the project root), /tmp and a few places where I need to pull in config
 settings.
 
-I also stop the Pi instance from running Docker at all or merging to git. The
-full code config that mine extends can be seen if you run `fence config show`
+I also inherit the protection against destructive commands from the "code"
+config. The full code config that mine extends can be seen if you run `fence
+config show`
