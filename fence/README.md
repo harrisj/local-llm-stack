@@ -17,3 +17,10 @@ settings.
 I also inherit the protection against destructive commands from the "code"
 config. The full code config that mine extends can be seen if you run `fence
 config show`
+
+## Local Scripts
+
+I've added the following two scripts for convenience. Put them somewhere in your path (in my case they're in ~/.local/bin)
+
+- `fpi` short for `fence pi` with logging to a central place
+- `fence-logs` does a tail-f on the fence logs

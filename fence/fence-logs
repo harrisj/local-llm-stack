@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+LOG_FILE="${HOME}/Library/Logs/fence-sandbox/fence-pi-blocked.log"
+mkdir -p "$(dirname "$LOG_FILE")"
+touch "$LOG_FILE"
+exec tail -f "$LOG_FILE"
