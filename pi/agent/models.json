@@ -17,6 +17,18 @@
           }
         },
         {
+          "id": "regolo/mistral-small-4-119b",
+          "name": "Mistral Small",
+          "capabilities": ["text", "vision"],
+          "contextWindow": 262288,
+          "cost": {
+            "input": 0.22,
+            "output": 0.76,
+            "cacheRead": 0.22,
+            "cacheWrite": 0.76
+          }
+        },
+        {
           "id": "regolo/apertus-70b",
           "capabilities": ["code", "multilingual"],
           "contextWindow": 262288,

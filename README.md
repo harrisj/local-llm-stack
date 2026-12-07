@@ -241,6 +241,34 @@ was sourced however. I also am not keen that they are using the idiotic "Super I
 
 In any event, I'll keep revising as I see fit and new models are released.
 
+## The Problem of Docker
+
+Developing with [Docker containers](https://docker.com/) has become a standard
+engineering practice. However, Docker is also a huge security risk if you are
+attempting to sandbox a model. The problem is that Docker allows for models to
+mount the local filesystem into Docker, giving them a convenient escape from
+your sandbox's restriction to local directories only. For this reason, the
+`code` configuration for Fence disables all Docker access. However, in some
+projects, it's the only way to run tests, etc. What's a developer to do?
+
+I have started experimenting with the [colima](https://colima.run/) Docker-compatible runtime, which allows me to define fenced sandboxes for the Docker images. I can then combine this with `.envrc` to automatically launch when I cd into my code directories like so
+
+```sh
+export DOCKER_CONFIG="$HOME/.colima-docker"
+export DOCKER_HOST="unix://${HOME}/.colima/fence-sandbox/docker.sock"
+if ! docker info >/dev/null 2>&1; then
+	colima start \
+		--profile fence-sandbox \
+		--cpu 4 \
+		--memory 8 \
+		--disk 100 \
+		--mount "$PWD:w" \
+		--mount-inotify
+fi
+```
+
+This will sandbox Docker volumes from only being able to access my ~/code directory in the event of a container escape (I could make it even more granular and define a separate fence for work vs. personal or even for specific projects). I still need to evaluate this prevents the agent from escape (and also check it is proxying network connections through fence)
+
 ## Making It All Fit
 
 On a MacBook Pro, your biggest constraint on the models you can run is the size

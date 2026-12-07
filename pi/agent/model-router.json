@@ -35,7 +35,7 @@
         "thinking": "medium"
       },
       "high": {
-        "model": "inference_coop/regolo/apertus-70b",
+        "model": "inference_coop/regolo/mistral-small-4-119b",
         "contextWindow": 262288,
         "thinking": "high",
         "options": { "think": true }
@@ -151,6 +151,12 @@
   ],
   "fallbacks": {
     "inference_coop/regolo/apertus-70b": [
+      "ollama/ornith-pi:latest",
+      "ollama/inkling-pi:latest",
+      "ollama/granite-30b-pi:latest",
+      "ollama/north-mini-pi:latest"
+    ],
+    "inference_coop/regolo/mistral-small-4-119b": [
       "ollama/ornith-pi:latest",
       "ollama/inkling-pi:latest",
       "ollama/granite-30b-pi:latest",

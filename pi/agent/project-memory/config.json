@@ -3,7 +3,7 @@
     "selector": {
       "model": "ollama/granite-memory:latest",
       "thinkingLevel": "off",
-      "maxTokens": 512
+      "maxTokens": 20248
     },
     "extractor": {
       "model": "ollama/granite-memory:latest",
