@@ -1,5 +1,7 @@
 # Fence
 
+**I am no longer using fence, but keeping this here if it's useful for other people.**
+
 There are many different approaches for LLM guardrails that will prevent your
 agents from nuking your system or hacking other sites. For myself, I wanted
 something that was external to my coding harness and also deterministic. For my

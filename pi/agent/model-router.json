@@ -21,17 +21,17 @@
   "profiles": {
     "hybrid": {
       "advisor": { "models": ["inference/metis"] },
-      "mode": "cost",
+      "mode": "balanced",
       "micro": {
-        "model": "ollama/north-mini-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "off"
       },
       "low": {
-        "model": "ollama/north-mini-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "low"
       },
       "medium": {
-        "model": "ollama/ornith-pi:latest",
+        "model": "ollama/inkling-pi:latest",
         "thinking": "medium"
       },
       "high": {
@@ -45,11 +45,11 @@
       "advisor": { "models": ["inference/metis"] },
       "mode": "quality",
       "micro": {
-        "model": "ollama/north-mini-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "off"
       },
       "low": {
-        "model": "ollama/north-mini-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "low"
       },
       "medium": {
@@ -57,7 +57,7 @@
         "thinking": "medium"
       },
       "high": {
-        "model": "ollama/ornith-pi:latest",
+        "model": "ollama/inkling-pi:latest",
         "thinking": "high"
       }
     },
@@ -69,15 +69,15 @@
         "thinking": "off"
       },
       "low": {
-        "model": "ollama/granite-8b-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "low"
       },
       "medium": {
-        "model": "ollama/inkling-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "medium"
       },
       "high": {
-        "model": "ollama/inkling-pi:latest",
+        "model": "ollama/flint-pi:latest",
         "thinking": "high"
       }
     }

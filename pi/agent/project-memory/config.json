@@ -3,12 +3,12 @@
     "selector": {
       "model": "ollama/granite-memory:latest",
       "thinkingLevel": "off",
-      "maxTokens": 20248
+      "maxTokens": 4096
     },
     "extractor": {
       "model": "ollama/granite-memory:latest",
       "thinkingLevel": "off",
-      "maxTokens": 2048
+      "maxTokens": 4096
     },
     "dream": {
       "model": "inherit"

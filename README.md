@@ -241,33 +241,44 @@ was sourced however. I also am not keen that they are using the idiotic "Super I
 
 In any event, I'll keep revising as I see fit and new models are released.
 
-## The Problem of Docker
+## Using Docker Sbx
 
-Developing with [Docker containers](https://docker.com/) has become a standard
-engineering practice. However, Docker is also a huge security risk if you are
-attempting to sandbox a model. The problem is that Docker allows for models to
-mount the local filesystem into Docker, giving them a convenient escape from
-your sandbox's restriction to local directories only. For this reason, the
-`code` configuration for Fence disables all Docker access. However, in some
-projects, it's the only way to run tests, etc. What's a developer to do?
+Initially, I experimented with using fence to keep my agents from accessing
+files outside of the project or calling domains I hadn't approved. This worked
+great, except those protections do not work if I am using Docker (fence's `code`
+config disables Docker access for this reason). Developing with [Docker
+containers](https://docker.com/) has become a standard engineering practice.
+However, Docker is also a huge security risk if you are attempting to sandbox a
+model. The problem is that Docker allows for models to mount the local
+filesystem into Docker, giving them a convenient escape from your sandbox's
+restriction to local directories only. For this reason, the `code` configuration
+for Fence disables all Docker access. However, in some projects, it's the only
+way to run tests, etc. What's a developer to do?
 
-I have started experimenting with the [colima](https://colima.run/) Docker-compatible runtime, which allows me to define fenced sandboxes for the Docker images. I can then combine this with `.envrc` to automatically launch when I cd into my code directories like so
+
+I have started experimenting with Docker `sbx` as an approach. It's unfortunately not open-source, but it does make it simpler to sandbox containers. I combine this with the [pi-sbx](https://github.com/ChristianMoesl/pi-sbx), which lets me run pi locally on my machine but execute every tool call within an associated sbx container (an alternative approach would be to run pi itself within an sbx, but I don't need that yet). 
+
+First, make sure to init with an appropriate policy. I use the `balanced` policy for now, which whitelists some common coding domains.
 
 ```sh
-export DOCKER_CONFIG="$HOME/.colima-docker"
-export DOCKER_HOST="unix://${HOME}/.colima/fence-sandbox/docker.sock"
-if ! docker info >/dev/null 2>&1; then
-	colima start \
-		--profile fence-sandbox \
-		--cpu 4 \
-		--memory 8 \
-		--disk 100 \
-		--mount "$PWD:w" \
-		--mount-inotify
-fi
+sbx policy init balanced
+
 ```
 
-This will sandbox Docker volumes from only being able to access my ~/code directory in the event of a container escape (I could make it even more granular and define a separate fence for work vs. personal or even for specific projects). I still need to evaluate this prevents the agent from escape (and also check it is proxying network connections through fence)
+It is still necessary to create sbx containers manually for each project by running the following command:
+
+```sh
+sbx create \
+  --name SBX-NAME \
+  --template docker.io/sbx/shell-docker-image:latest \
+  shell "$PWD"
+```
+
+The pi-sbx will automatically identify the relevant sandbox for a project. To add hosts beyond what is allowed in the default balanced policy, you can run the following commands:
+
+* `sbx policy check network blocked.example.com` to verify if a domain is blocked
+* `sbx policy allow network foo.com` to add a domain (you can also limit that to a specific sandbox with the `--sandbox <name>` argument)
+* `
 
 ## Making It All Fit
 

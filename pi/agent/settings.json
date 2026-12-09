@@ -8,7 +8,6 @@
     "npm:pi-plan",
     "npm:pi-show",
     "npm:pi-context-view",
-    "npm:pi-tool-missing-guard",
     "npm:@henryqw/pi-ask-question",
     "npm:@jamesjfoong/pi-ollama",
     "npm:pi-mcp-adapter",
@@ -27,7 +26,8 @@
     "npm:@schovest/pi-goal",
     "npm:@lolipopshock/pi-clm",
     "npm:pi-boomerang",
-    "npm:pi-project-memory"
+    "npm:pi-project-memory",
+    "npm:@christianmoesl/pi-sbx@0.7.2"
   ],
   "theme": "dark",
   "compaction": {
@@ -78,11 +78,11 @@
     "{\"source\":\"npm:@spences10/pi-sqlite-tools\",\"scope\":\"user\"}": "0.0.15",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.25.0",
-    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.13.1",
+    "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0",
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.1",
     "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.0",
     "{\"source\":\"npm:@sfroment/pi-obsidian\",\"scope\":\"user\"}": "1.0.20",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
     "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
     "{\"source\":\"npm:pi-boomerang\",\"scope\":\"user\"}": "0.7.0"
   },

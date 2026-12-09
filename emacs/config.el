@@ -4,6 +4,7 @@
 
 ;; IMPORTANT Customize pilish in customize-group to call
 ;; fence -m --fence-log-file ~/code/tmp/fence-denials.log -- pi
+(use-package! pilish)
 
 (defvar +pilish-layout-state nil
   "Tracks the current layout state of the pilish windows.

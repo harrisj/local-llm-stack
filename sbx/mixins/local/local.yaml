@@ -1,0 +1,35 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+version: "1.0.0"
+displayName: Local tools
+description: Installs additional local tools in the sandbox
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - deb.debian.org
+          - security.debian.org
+          - https://ubuntu.com
+          - https://ubuntu.com
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: apt-get update && apt-get install -y --no-install-recommends make && rm -rf /var/lib/apt/lists/*
+          user: "0"
+          env: [HTTP_PROXY, HTTPS_PROXY, http_proxy, https_proxy]
+          description: Install GNU Make
+
+        - command: >
+            if command -v rtk >/dev/null 2>&1 && rtk gain >/dev/null 2>&1; then
+            exit 0;
+            fi;
+            curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/tags/v0.45.0/install.sh | sh &&
+            install -m 0755 "$HOME/.local/bin/rtk" /usr/local/bin/rtk &&
+            rtk gain >/dev/null 2>&1 || { echo "ERROR: installed binary is not Rust Token Killer (name collision with Rust Type Kit?)"; exit 1; }
+          description: Install rtk (pinned to v0.45.0) to a shared PATH, verifying it's the correct package
+
+        - command: "HOME=/home/agent rtk init -g"
+          user: "1000"
+          description: Wire the PreToolUse hook for the agent user, with explicit HOME

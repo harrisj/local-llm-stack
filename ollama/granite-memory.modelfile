@@ -9,4 +9,4 @@ PARAMETER top_p 0.9
 PARAMETER repeat_penalty 1.05
 
 # Cap output length since memory files are short (< 200 lines / 4KB)
-PARAMETER num_predict 2048
+PARAMETER num_predict 4096
