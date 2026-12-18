@@ -25,3 +25,9 @@ But here's an example of how I create a sandbox
 ```
 
 My mixin is also included here.
+
+Some useful mixins to consider:
+
+- [Ruby mixin](https://github.com/nicklozon/sbx-ruby-mixin) `--kit lulzon/ruby --kit-arg ruby.version=4.2.4` (default 3.4)
+
+Check things out on [awesome-sbx-mixins](https://github.com/ajeetraina/awesome-docker-sbx/)
