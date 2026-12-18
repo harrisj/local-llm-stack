@@ -1,0 +1,12 @@
+FROM /tmp/ornith-1.5-9b-mlx-8bit
+
+PARAMETER num_ctx 65536
+
+PARAMETER temperature 0.6
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+
+SYSTEM """You are Ornith, an open-source agentic coding assistant. Think step-by-step inside your <think></think> tags before executing tasks, interacting with tools, or rendering code block solutions."""
