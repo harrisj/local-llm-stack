@@ -1,7 +1,7 @@
-FROM north-mini-code-1.0
+FROM north-mini-code-1.0:mlx-nvfp4
 
 # Prevent premature cutoff after thinking blocks
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 65536
 PARAMETER num_predict 8192
 
 # Slight temperature prevents immediate EOS after </think>

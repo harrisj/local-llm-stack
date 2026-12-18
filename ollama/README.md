@@ -2,6 +2,22 @@
 
 I use Ollama installed via Homebrew as my local LLM runner. I mainly like its ability to shift around models in memory as needed.
 
+## Basic Strategy
+
+I'm interested in using MLX for my model runner on Ollama because it provides a
+few interesting benefits. For starters, it can cache the KV context, so if I
+have to switch out models, it can load up again quickly. It also only allocates
+storage for the context it is using, unlike for the regular runner which grabs
+all the memory at once. Unfortunately, it also uses full quantization for the
+cache 16-bit, so a longer context window above 64k for any model is too much for
+me to handle locally.
+
+This might be fine though. For most agentic tasks, I should use 64k or lower
+context limits, since there is evidence that longer windows will cause
+performance issues (esp. with the model ignoring the middle of my context). I
+also have the escape hatch of using Inference.coop for when I really need longer
+context. So, I'm trying it.
+
 ## Modelfiles
 
 To tweak my models, I have created modelfiles for Pi. To install these, you run commands like
@@ -9,9 +25,9 @@ To tweak my models, I have created modelfiles for Pi. To install these, you run 
 ```sh
 ollama create granite-30b-pi -f granite-30b-pi.modelfile
 ollama create granite-8b-pi -f granite-8b-pi.modelfile
-ollama create lfm-pi -f lfm-pi.modelfile
-ollama create pi-classifier -f pi-classifier.modelfile
 ```
+
+They will take a while to download usually.
 
 This works pretty well and I recommend the `pi-ollama` extension in Pi to automatically read Ollama models. One of the biggest frustrations in this whole endeavor is that I need to tweak context windows to keep memory usage reasonable, but different tools in Pi seem to not necessarily load the context windows I need, so I have to keep
 
@@ -19,7 +35,7 @@ I'm going to be investigating that next to see if I can fix it and if I can remo
 
 ## Environment Variables
 
-These are environment variables for tweaking Ollama. If you are using Homebrew, you'll put them in ~/.homebrew/services/ollama.env and restart it. For the desktop application, there probably is a different way to configure these.
+These are environment variables for tweaking Ollama. If you are using Homebrew, you'll put them in ~/.homebrew/services/ollama.env and restart it. For the desktop application, there probably is a different way to configure these. These environment variables are configured for the MLX runner. If you are using the llama.cpp runner, you should investigate using FLASH_ATTENTION and other settings oriented more toward that.
 
 ## Chinese Model Test
 

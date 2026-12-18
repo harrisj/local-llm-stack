@@ -1,9 +1,8 @@
-# Pull the exact 1.5 weights directly from HF to ensure native tool-calling is exposed
-FROM hf.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF:Q4_K_M
+# Local safetensors (4-bit MLX) for experimental import; 64k fits alongside weights
+FROM /tmp/ornith-1.5-35b-mlx-4bit
 
 # Set the context size. 64k fits comfortably alongside Q4 weights on a 48GB Mac
-# Leaving plenty of overhead room for system operations.
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 65536
 
 # Model sampling parameters optimized for deterministic agentic reasoning and coding
 PARAMETER temperature 0.6
