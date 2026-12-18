@@ -29,6 +29,18 @@
           }
         },
         {
+          "id": "tinfoil/inkling-2-small",
+          "name": "Inkling 2 Small",
+          "capabilities": ["text", "vision"],
+          "contextWindow": 524288,
+          "cost": {
+            "input": 0.3,
+            "output": 1.0,
+            "cacheRead": 0.03,
+            "cacheWrite": 1.0
+          }
+        },
+        {
           "id": "regolo/apertus-70b",
           "capabilities": ["code", "multilingual"],
           "contextWindow": 262288,

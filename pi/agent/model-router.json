@@ -35,8 +35,7 @@
         "thinking": "medium"
       },
       "high": {
-        "model": "inference_coop/regolo/mistral-small-4-119b",
-        "contextWindow": 262288,
+        "model": "inference_coop/tinfoil/inkling-2-small",
         "thinking": "high",
         "options": { "think": true }
       }

@@ -2,7 +2,7 @@
   "defaultModel": "local",
   "defaultProvider": "router",
   "thinking_effort": "low",
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "httpIdleTimeoutMs": 0,
   "packages": [
     "npm:pi-plan",
@@ -27,7 +27,8 @@
     "npm:@lolipopshock/pi-clm",
     "npm:pi-boomerang",
     "npm:pi-project-memory",
-    "npm:@christianmoesl/pi-sbx@0.7.2"
+    "npm:@christianmoesl/pi-sbx@0.7.2",
+    "npm:@narumitw/pi-btw"
   ],
   "theme": "dark",
   "compaction": {
@@ -66,7 +67,8 @@
     "router/fast-debug",
     "router/hybrid",
     "inference_coop/regolo/mistral-small-4-119b",
-    "inference_coop/regolo/apertus-70b"
+    "inference_coop/regolo/apertus-70b",
+    "inference_coop/tinfoil/inkling-2-small"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@jamesjfoong/pi-ollama\",\"scope\":\"user\"}": "1.0.3",
@@ -79,10 +81,10 @@
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.3",
     "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.25.0",
     "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.0",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.1",
-    "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
+    "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.1",
     "{\"source\":\"npm:@sfroment/pi-obsidian\",\"scope\":\"user\"}": "1.0.20",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1",
     "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
     "{\"source\":\"npm:pi-boomerang\",\"scope\":\"user\"}": "0.7.0"
   },
@@ -93,5 +95,6 @@
       "write",
       "codemode"
     ]
-  }
+  },
+  "radiusIntroShown": true
 }
