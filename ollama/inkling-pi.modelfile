@@ -1,6 +1,6 @@
-FROM inkling-2-mini
+FROM inkling-2-mini:26b-a5b-nvfp4
 
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 65536
 
 # Recommended sampling parameters for Inkling 2 Mini
 PARAMETER temperature 1.0
