@@ -1,7 +1,7 @@
 ---
-name: oracle
+name: Oracle
 description: Deep architectural second opinion, concurrency/root-cause debugging, and minimal-design trade-off analysis.
-model: ollama/ornith-pi:latest
+model: router/hybrid
 thinking: medium
 tools: read, grep, find, ls, ast_search
 ---

@@ -5,17 +5,16 @@
   "defaultContextThresholdPercent": 70,
   "profiles": {
     "hybrid": {
-      "advisor": { "models": ["inference/metis"] },
       "mode": "balanced",
-      "activityPreset": "off",
+      "activityPreset": "auto",
       "effortPolicy": "table",
       "micro": {
-        "model": "ollama/flint-pi:latest",
+        "model": "ollama/granite-3b-pi:latest",
         "contextWindow": 16384,
         "thinking": "off"
       },
       "low": {
-        "model": "ollama/flint-pi:latest",
+        "model": "ollama/granite-8b-pi:latest",
         "contextWindow": 32768,
         "thinking": "low"
       },
@@ -31,49 +30,22 @@
       }
     },
     "local": {
-      "advisor": { "models": ["inference/metis"] },
       "mode": "quality",
-      "activityPreset": "off",
+      "activityPreset": "auto",
       "effortPolicy": "table",
       "micro": {
-        "model": "ollama/flint-pi:latest",
+        "model": "ollama/granite-3b-pi:latest",
         "contextWindow": 16384,
         "thinking": "off"
       },
       "low": {
-        "model": "ollama/flint-pi:latest",
+        "model": "ollama/granite-8b-pi:latest",
         "contextWindow": 32768,
         "thinking": "low"
       },
       "medium": {
-        "model": "ollama/ornith-pi:latest",
-        "contextWindow": 49152,
-        "thinking": "medium"
-      },
-      "high": {
         "model": "ollama/inkling-pi:latest",
         "contextWindow": 65536,
-        "thinking": "high"
-      }
-    },
-    "fast-debug": {
-      "advisor": { "models": ["inference/metis"] },
-      "mode": "quality",
-      "activityPreset": "off",
-      "effortPolicy": "table",
-      "micro": {
-        "model": "ollama/granite-8b-pi:latest",
-        "contextWindow": 16384,
-        "thinking": "off"
-      },
-      "low": {
-        "model": "ollama/flint-pi:latest",
-        "contextWindow": 24576,
-        "thinking": "low"
-      },
-      "medium": {
-        "model": "ollama/flint-pi:latest",
-        "contextWindow": 49152,
         "thinking": "medium"
       },
       "high": {
@@ -85,38 +57,29 @@
   },
   "fallbacks": {
     "inference_coop/tinfoil/inkling-2-small": [
-      "ollama/inkling-pi:latest",
-      "ollama/ornith-pi:latest",
-      "ollama/granite-30b-pi:latest",
-      "ollama/north-mini-pi:latest"
+      "inference_coop/regolo/mistral-small-4-119b",
+      "ollama/inkling-pi:latest"
     ],
     "inference_coop/regolo/apertus-70b": [
-      "ollama/ornith-pi:latest",
-      "ollama/inkling-pi:latest",
-      "ollama/granite-30b-pi:latest",
-      "ollama/north-mini-pi:latest"
-    ],
-    "inference_coop/regolo/mistral-small-4-119b": [
-      "ollama/ornith-pi:latest",
-      "ollama/inkling-pi:latest",
-      "ollama/granite-30b-pi:latest",
-      "ollama/north-mini-pi:latest"
-    ],
-    "ollama/inkling-pi:latest": [
-      "ollama/ornith-pi:latest",
-      "ollama/granite-30b-pi:latest",
-      "ollama/north-mini-pi:latest"
-    ],
-    "ollama/ornith-pi:latest": [
-      "ollama/granite-30b-pi:latest",
-      "ollama/north-mini-pi:latest"
-    ],
-    "ollama/granite-30b-pi:latest": ["ollama/north-mini-pi:latest"],
-    "ollama/north-mini-pi:latest": [
-      "ollama/granite-8b-pi:latest",
+      "inference_coop/tinfoil/inkling-2-small",
       "ollama/flint-pi:latest"
     ],
-    "ollama/granite-8b-pi:latest": ["ollama/flint-pi:latest"],
-    "ollama/flint-pi:latest": []
+    "inference_coop/regolo/mistral-small-4-119b": [
+      "inference_coop/tinfoil/inkling-2-small",
+      "ollama/flint-pi:latest"
+    ],
+    "ollama/flint-pi:latest": [
+      "ollama/north-mini-pi:latest",
+      "ollama/inkling-pi:latest"
+    ],
+    "ollama/ornith-pi:latest": [
+      "ollama/inkling-pi:latest",
+      "ollama/granite-8b-pi:latest"
+    ],
+    "ollama/inkling-pi:latest": [
+      "inference_coop/tinfoil/inkling-2-small",
+      "ollama/granite-8b-pi:latest"
+    ],
+    "ollama/granite-8b-pi:latest": []
   }
 }

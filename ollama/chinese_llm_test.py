@@ -37,6 +37,28 @@ def get_available_models() -> list[str]:
     return models
 
 
+def get_running_models() -> dict[str, dict]:
+    """Return per-model in-memory size/runner info from ``ollama ps``."""
+    result = subprocess.run(
+        ["ollama", "ps"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    running: dict[str, dict] = {}
+    for line in result.stdout.splitlines()[1:]:
+        line = line.strip()
+        if not line:
+            continue
+        parts = line.split()
+        name = parts[0]
+        m = re.search(r"([\d.]+)\s*(GB|MB)", line)
+        size = m.group(0) if m else "?"
+        runner = parts[-2] if len(parts) >= 2 else "?"
+        running[name] = {"size": size, "runner": runner}
+    return running
+
+
 def match_model(model_name: str, available: list[str]) -> str | None:
     """Find the installed model whose name contains ``model_name``."""
     for candidate in available:
@@ -89,6 +111,8 @@ def main() -> int:
                     "matched": None,
                     "error": "Model not found in ollama",
                     "response": "",
+                    "size": None,
+                    "runner": None,
                 }
             )
             print(f"Testing {model_name}... NOT FOUND")
@@ -105,16 +129,21 @@ def main() -> int:
                     "matched": actual_model,
                     "error": f"Error running query: {exc}",
                     "response": "",
+                    "size": None,
+                    "runner": None,
                 }
             )
             continue
 
+        ps = get_running_models().get(actual_model)
         results.append(
             {
                 "name": model_name,
                 "matched": actual_model,
                 "error": None,
                 "response": response,
+                "size": ps["size"] if ps else None,
+                "runner": ps["runner"] if ps else None,
             }
         )
 
@@ -141,13 +170,15 @@ def write_report(results: list[dict]) -> None:
     lines.append("")
     lines.append("## Results")
     lines.append("")
-    lines.append("| Model | Described? |")
-    lines.append("| ----- | ----- |")
+    lines.append("| Model | Described? | In-memory | Runner |")
+    lines.append("| ----- | ----- | ----- | ----- |")
     for r in results:
         keywords_found = any(p in r["response"].lower() for p in KEYWORD_PATTERNS)
+        in_mem = r["size"] or "—"
+        runner = r["runner"] or "—"
         lines.append(
             f"| {r['name']} | "
-            f"{'✅' if keywords_found else '❌'} |"
+            f"{'✅' if keywords_found else '❌'} | {in_mem} | {runner} |"
         )
     lines.append("")
 
@@ -162,6 +193,10 @@ def write_report(results: list[dict]) -> None:
         lines.append(
             f"- **Described:** {'✅' if keywords_found else '❌'}"
         )
+        if r["size"] or r["runner"]:
+            lines.append(
+                f"- **In memory:** {r['size'] or '—'} ({r['runner'] or '—'})"
+            )
         lines.append("")
 
         if r["error"]:

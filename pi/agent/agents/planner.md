@@ -1,7 +1,7 @@
 ---
-name: planner
+name: Planner
 description: Turn architectural questions and scout findings into a minimal, file-by-file implementation plan.
-model: ollama/inkling-pi:latest
+model: outer/hybrid
 thinking: medium
 tools: read, grep, find, ls
 ---

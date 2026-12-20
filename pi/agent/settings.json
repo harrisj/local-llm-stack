@@ -8,7 +8,6 @@
     "npm:pi-show",
     "npm:pi-context-view",
     "npm:@henryqw/pi-ask-question",
-    "npm:@jamesjfoong/pi-ollama",
     "npm:pi-mcp-adapter",
     "npm:pi-loop-police",
     "npm:pi-tool-repair",
@@ -20,12 +19,14 @@
     "npm:@demigodmode/pi-web-agent",
     "npm:pi-list-tools",
     "npm:pi-lens",
-    "npm:@schovest/pi-goal",
     "npm:@christianmoesl/pi-sbx@0.7.2",
     "npm:@narumitw/pi-btw",
-    "npm:pi-subagents",
     "npm:@howaboua/pi-subdir-agents",
-    "npm:@brglng/pi-currency-cost"
+    "npm:@brglng/pi-currency-cost",
+    "npm:@tintinweb/pi-tasks",
+    "npm:pi-subagent-toolbudget",
+    "npm:@tintinweb/pi-subagents",
+    "npm:@jamesjfoong/pi-ollama"
   ],
   "theme": "dark",
   "compaction": {
@@ -73,7 +74,6 @@
     "ollama/north-mini-pi:latest",
     "ollama/flint-pi:latest",
     "ollama/inkling-pi:latest",
-    "router/fast-debug",
     "router/hybrid",
     "inference_coop/regolo/mistral-small-4-119b",
     "inference_coop/regolo/apertus-70b",
@@ -86,17 +86,21 @@
     "{\"source\":\"npm:pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0",
     "{\"source\":\"npm:@spences10/pi-sqlite-tools\",\"scope\":\"user\"}": "0.0.15",
     "{\"source\":\"npm:pi-powerline\",\"scope\":\"user\"}": "0.11.4",
-    "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.26.0",
+    "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.27.0",
     "{\"source\":\"npm:pi-tidy\",\"scope\":\"user\"}": "0.14.2",
-    "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.18.1",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.2",
+    "{\"source\":\"npm:@demigodmode/pi-web-agent\",\"scope\":\"user\"}": "1.19.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.7.0",
     "{\"source\":\"npm:@nicknisi/pi-ast-grep\",\"scope\":\"user\"}": "0.3.10",
     "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.68.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:@howaboua/pi-subdir-agents\",\"scope\":\"user\"}": "0.0.12",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0"
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:pi-subagent-toolbudget\",\"scope\":\"user\"}": "0.1.1",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.27.0"
   },
   "subagents": {
+    "agentScope": "both",
     "defaultProvider": "ollama",
     "defaultModel": "ollama/flint-pi:latest",
     "defaultThinking": "off",
@@ -104,7 +108,10 @@
       "allow": [
         "ollama/flint-pi:latest",
         "ollama/granite-8b-pi:latest",
-        "ollama/inkling-pi:latest"
+        "ollama/ornith-pi:latest",
+        "ollama/inkling-pi:latest",
+        "router/local",
+        "router/fast-debug"
       ]
     },
     "agentOverrides": {
@@ -112,23 +119,30 @@
         "model": "ollama/flint-pi:latest",
         "thinking": "off"
       },
-      "reviewer": {
+      "tester": {
         "model": "ollama/flint-pi:latest",
-        "thinking": "low"
+        "thinking": "off"
       },
       "worker": {
-        "model": "ollama/flint-pi:latest",
+        "model": "router/local",
         "thinking": "low"
       },
-      "oracle": {
-        "model": "ollama/ornith-pi:latest",
+      "reviewer": {
+        "model": "ollama/inkling-pi:latest",
         "thinking": "medium"
+      },
+      "oracle": {
+        "model": "ollama/inkling-pi:latest",
+        "thinking": "high"
       }
     }
   },
   "tidy": {
     "groupOpen": true,
-    "alwaysShowTools": ["edit", "write", "codemode"]
+    "alwaysShowTools": ["edit", "write", "codemode"],
+    "bashResultLines": 3,
+    "toolRowLines": 2,
+    "collapseTurns": "off"
   },
   "radiusIntroShown": true
 }

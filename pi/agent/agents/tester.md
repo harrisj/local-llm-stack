@@ -1,7 +1,7 @@
 ---
-name: tester
+name: Tester
 description: Auto-detect and run Python (make test, unittest, pytest, ruff) or Ruby (rspec, minitest, rubocop) suites and summarize failures concisely.
-model: ollama/flint-pi:latest
+model: ollama/granite-8b-pi:latest
 thinking: off
 tools: read, bash, grep, find, ls
 ---

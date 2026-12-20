@@ -24,6 +24,6 @@
     "tsc": true,
     "excludePatterns": ["node_modules/**", ".git/**", "dist/**", "build/**"],
     "lspDelayMs": 1000,
-    "maxConcurrency": 1
+    "maxConcurrency": 3
   }
 }

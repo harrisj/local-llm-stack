@@ -1,8 +1,7 @@
 ---
-name: worker
+name: Worker
 description: Execute scoped code changes with minimal diffs, bounded reads, and Ponytail engineering discipline.
-model: ollama/flint-pi:latest
-thinking: low
+model: router/hybrid
 tools: read, edit, write, bash, grep, find, ls, ast_search
 ---
 Execute the assigned implementation task with minimal new code:

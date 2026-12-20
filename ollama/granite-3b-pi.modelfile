@@ -1,11 +1,5 @@
-# Official IBM Granite 4.2 3B MLX weights (8-bit for sharper tool calling; swap to q4-mlx for ~2.1GB)
-FROM hf.co/ibm-granite/granite-4.2-3b-q8-mlx
+FROM granite4.2:3b
 
-# Match your global 64K ceiling so router soft caps never trigger reloads
-PARAMETER num_ctx 65536
-
-# Balanced coding/routing defaults (IBM's base generation_config uses temp 1.0 / top_p 0.95;
-# tightening temperature to 0.2 keeps tool arguments and JSON deterministic)
-PARAMETER temperature 0.2
-PARAMETER top_p 0.95
-PARAMETER top_k 50
+# --- Core Inference Window Alignment ---
+PARAMETER num_ctx 16384
+PARAMETER num_thread 8
