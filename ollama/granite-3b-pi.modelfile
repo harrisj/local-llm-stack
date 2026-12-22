@@ -1,0 +1,5 @@
+FROM granite4.2:3b
+
+# --- Core Inference Window Alignment ---
+PARAMETER num_ctx 16384
+PARAMETER num_thread 8

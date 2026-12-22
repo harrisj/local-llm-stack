@@ -1,4 +1,4 @@
-FROM flint-1.1:latest
+FROM flint-1.1:40b-a2b-nvfp4
 
-PARAMETER num_ctx 131072
+PARAMETER num_ctx 65536
 
